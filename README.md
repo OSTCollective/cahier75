@@ -25,6 +25,7 @@ Les conseils d'impression sont écrits pour la Xerox AltaLink de l'école et pou
 - Ce qui change : [`CHANGELOG.md`](CHANGELOG.md).
 - Les versions précédentes : dossier [`archives/`](archives/), des prototypes v0 à la v3.4. Chaque fichier garde son nom d'origine.
 - Les empreintes : [`SHA256SUMS.txt`](SHA256SUMS.txt).
+- Tout d'un coup (toutes les versions, essais compris, et les notes détaillées) : [`telechargements/cahier75_versions_v3.5.zip`](telechargements/cahier75_versions_v3.5.zip).
 
 ## Code
 
