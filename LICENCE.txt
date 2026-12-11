@@ -1,0 +1,45 @@
+Cahier 75, imposeur de cahiers — Manuel 75
+Copyright (c) 2026 Benoît Lorent, ESA Le 75 (Bruxelles)
+
+En bref (français) :
+Ce code est libre, sous licence MIT. Prends-le, modifie-le, fais-en ton outil,
+dans ton école, ton atelier ou ton collectif. La seule obligation : garder cette
+notice de copyright et de licence dans les copies.
+Ce n'est pas une obligation, c'est une envie : si tu l'améliores ou si tu trouves
+un bug, partage-le. On avance mieux à plusieurs qu'en parallèle.
+Contact : benoit.lorent@le75.be
+
+----------------------------------------------------------------------------
+MIT License (texte faisant foi)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+Code de tiers intégré au fichier HTML (chacun garde sa propre licence, texte
+complet dans le fichier HTML) :
+- pdf-lib 1.17.1 — (c) 2019 Andrew Dillon — MIT
+- @pdf-lib/standard-fonts 1.0.0 — (c) 2018 Andrew Dillon — MIT
+- @pdf-lib/upng 1.0.1 — (c) 2017 Photopea — MIT
+- pako 1.0.11 — (c) 2014-2017 Vitaly Puzrin et Andrei Tuputcyn — MIT et Zlib
+- tslib 1.14.1 — (c) Microsoft Corporation — 0BSD
+
+Développement : conception et direction Benoît Lorent ; code écrit avec
+l'assistance de Claude (Anthropic) ; relectures croisées avec ChatGPT (OpenAI).
+Outils de test seulement (pas dans le fichier livré) : Playwright (Apache-2.0),
+axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
