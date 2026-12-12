@@ -74,6 +74,7 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
   .ok .rond, .rond.ok { background:var(--vert); }
   .attention .rond, .rond.attention { background:var(--orange); }
   .bloque .rond, .rond.bloque { background:var(--rouge); }
+  .rond.neutre { background:var(--gris); } /* v3.5.2 : constat sans verdict */
   .attente .rond, .rond.attente { background:#fff; border:2px solid var(--gris); }
   .rond.essai { background:#fff; border:3px solid var(--orange); box-sizing:border-box; } /* v3.5 (Codex 04, Ben) : réglage choisi, résultat à voir à l'essai (contour, comme les cartes « à vérifier à l'essai ») */
 
@@ -675,7 +676,7 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
   #pageDialog .pdMilieu { flex:1 1 auto; min-height:0; overflow:auto; display:grid; grid-template-columns:264px minmax(0, 1fr); gap:16px; padding:16px 20px; align-items:start; }
   #pdFiche { margin:0; padding:2px 0 2px 14px; border-left:5px solid var(--attention); background:none; box-shadow:none; }
   #pdFiche.bloque { border-left-color:var(--bloque); } #pdFiche.aLEssai { border-left-style:dashed; } #pdFiche.horsPapier { border-left-color:var(--gris); }
-  #pdProbleme { font-size:24px; line-height:29px; font-weight:700; margin:0 0 10px; }
+  #pdProbleme { font-size:24px; line-height:29px; font-weight:700; margin:0 0 4px; } #pdContexte { margin:0 0 10px; } #pdContexte:empty { display:none; }
   #pdFiche .meta { display:block; margin:0 0 10px; font-size:14px; } #pdFiche .gravite::before { content:""; display:inline-block; width:.75em; height:.75em; margin-right:.4em; vertical-align:-.04em; background:currentColor; }
   #pdFiche.aCorriger .gravite::before { clip-path:polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
   #pdFiche.seVerra .gravite::before, #pdFiche.aLEssai .gravite::before { clip-path:polygon(50% 0, 100% 100%, 0 100%); } #pdFiche.horsPapier .gravite::before { border-radius:50%; }
@@ -699,6 +700,27 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
   #pdSuiv:not(:disabled) { box-shadow:3px 3px 0 var(--modeC); } #pdPrec:disabled, #pdSuiv:disabled { opacity:.4; cursor:default; }
   #pdPrec:focus-visible, #pdSuiv:focus-visible, #pdFermer:focus-visible, .pdAide:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
   figure.planche figcaption .pagePdf { opacity:.85; }
+  #c2 > li > span:last-child { min-width:0; }
+  .effetTexte { box-sizing:border-box; max-width:min(560px, 100%); overflow-x:auto; } /* v3.5.2 : à 390 px, la comparaison de textes faisait déborder la page */
+  /* v3.5.2 : retour sur l'outil */
+  .ouvrirRetour { font:inherit; font-size:16px; font-weight:600; color:var(--fg); background:#fff; border:1.5px solid var(--fg); border-radius:999px; padding:6px 16px; min-height:40px; cursor:pointer; }
+  #choixProjet .ouvrirRetour { margin-left:auto; align-self:center; } body.accueil .ouvrirRetour, body.accueil .retourBas { display:none; }
+  .retourBas { display:none; margin:0 0 12px; } @media (max-width:900px) { #choixProjet .ouvrirRetour { display:none; } .retourBas { display:block; } }
+  .ouvrirRetour:focus-visible, #rtFermer:focus-visible, #rtCapture:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+  #retourDialog { border:2px solid var(--fg); border-radius:4px; padding:0; width:min(520px, calc(100vw - 24px)); max-height:calc(100dvh - 24px); background:#fff; }
+  #retourDialog::backdrop { background:rgba(0,0,0,.55); }
+  #retourDialog .pdTete { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); position:static; }
+  #rtFermer { font:inherit; font-size:15px; font-weight:600; background:#fff; border:1.5px solid var(--fg); border-radius:999px; min-height:44px; padding:8px 18px; cursor:pointer; }
+  .rtCorps { padding:14px 16px 16px; margin:0; } .rtTypes { border:0; padding:0; margin:0 0 12px; display:grid; gap:8px; } .rtTypes legend { font-weight:700; padding:0; margin-bottom:6px; }
+  .rtTypes label { display:block; cursor:pointer; padding-left:0; text-indent:0; margin:0; } .rtTypes input { position:absolute; opacity:0; }
+  #retourDialog .rtTypes label { padding-left:0; text-indent:0; margin:0; } #retourDialog .rtTypes label span { padding-left:14px; text-indent:0; margin:0; } /* la règle des cases à cocher (body.charge main label…) est plus forte : l'identifiant la bat */
+  .rtTypes span { display:block; border:1.5px solid var(--fg); border-radius:6px; padding:10px 14px; min-height:44px; box-sizing:border-box; font-weight:600; background:#fff; }
+  .rtTypes input:checked + span { background:var(--fg); color:#fff; } .rtTypes input:focus-visible + span { outline:2px solid var(--fg); outline-offset:2px; }
+  .rtLabel { display:block; font-weight:700; margin:0 0 4px; } .rtLabel .note, #rtCapture .note { font-weight:400; }
+  #rtTexte { width:100%; box-sizing:border-box; font:inherit; font-size:17px; line-height:1.5; padding:8px 10px; border:1.5px solid var(--fg); border-radius:4px; resize:vertical; }
+  #rtCapture { margin:10px 0 8px; padding:10px 12px; border:1.5px dashed var(--muted); border-radius:4px; } #rtCapture img { display:block; max-width:100%; max-height:140px; margin-top:8px; border:1px solid var(--line); }
+  .rtActions { margin:10px 0 0; } #rtEnvoyer { font:inherit; font-size:17px; font-weight:600; width:100%; min-height:48px; background:var(--fg); color:#fff; border:0; border-radius:4px; cursor:pointer; }
+  #rtFait { margin:12px 0 0; padding:10px 12px; border-left:4px solid var(--accent); background:#f5f5f5; } #rtFait:empty { display:none; } #rtFait p { margin:0 0 6px; } #rtFait ul { margin:0 0 6px; padding-left:20px; }
   .srSeul { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   @media (max-width:900px) { #pageDialog .pdMilieu { grid-template-columns:1fr; } #pdProbleme { font-size:22px; line-height:27px; } }
   @media (max-width:600px) { #pageDialog { width:calc(100vw - 16px); height:calc(100dvh - 16px); max-width:calc(100vw - 16px); max-height:calc(100dvh - 16px); }
@@ -905,7 +927,7 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
       <span><b>Rien à installer</b>Un seul fichier : copie-le, envoie-le, il marche partout.</span></li>
     <!-- v3.5.1 (Ben, 12/12, 10 h 49 et 10 h 52) : mises à jour sur GitHub, dans le bandeau. Pas de vérification automatique : l'outil reste hors ligne. -->
     <li class="infoMaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>
-      <span><b>Mises à jour</b>Tu as la version <span class="nw">v3.5.1</span>. Il y a peut-être une version plus récente : <a href="https://github.com/OSTCollective/cahier75" target="_blank" rel="noopener">voir sur GitHub</a></span></li>
+      <span><b>Mises à jour</b>Tu as la version <span class="nw">v3.5.2</span>. Il y a peut-être une version plus récente : <a href="https://github.com/OSTCollective/cahier75" target="_blank" rel="noopener">voir sur GitHub</a></span></li>
   </ul>
 
   <div id="choixProjet" role="radiogroup" aria-label="Ton projet">
@@ -914,6 +936,8 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
       <span><b>Fanzine</b><small><span>Imprimer, plier, agrafer.</span> <span>A4 ou A3, un seul papier.</span></small><em class="seulAccueil">4 étapes</em></span></label>
     <label class="mode livre"><input type="radio" name="projet" value="edition">
       <span><b>Édition</b><small><span>Livre d'artiste, micro-édition.</span> <span>Papier choisi, couverture, coupe.</span></small><em class="seulAccueil">6 étapes</em></span></label>
+    <!-- v3.5.2 (Ben, 12/12) : un retour en un fichier, avec les réglages du moment. Rien n'est envoyé : l'outil reste hors ligne. -->
+    <button type="button" class="ouvrirRetour horsAccueil" id="ouvrirRetour">Un souci ? Dis-le</button>
   </div>
   <p class="seulAccueil ouvrirImposeAccueil"><button type="button" class="ouvrirImpose">Pourquoi les pages changent de place à l'impression ? L'imposition en images</button></p>
   <p id="avantChoix" role="status" aria-live="polite"></p>
@@ -1019,11 +1043,11 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
     <!-- Livre épais : un seul cahier agrafé, ou plusieurs cahiers cousus ou collés. Apparaît seulement quand ça compte. -->
     <div id="blocAssemblage" class="question" hidden>
       <p id="titreAssemblage"></p>
-      <p class="grammageLivre">Ton papier : <select id="grammageLivre" aria-label="Grammage du papier intérieur"><option value="0.1">80 g</option><option value="0.15">120 g</option><option value="0.2">160 g</option></select> <small>il décide de l'épaisseur du cahier, donc du choix ci-dessous. Le même réglage que dans « Plus d'options ».</small></p>
+      <p class="grammageLivre">Ton papier : <select id="grammageLivre" aria-label="Grammage du papier intérieur"><option value="0.1">80 g</option><option value="0.15">120 g</option><option value="0.2">160 g</option></select> <small>Plus il est épais, moins de pages tiennent dans un seul cahier.</small></p>
       <details class="pourquoi"><summary>Pourquoi ?</summary><div class="tiroir">Plus il y a de feuilles pliées ensemble, plus le cahier est épais : il faut des agrafes plus longues, et les pages du milieu dépassent une fois plié. À la coupe, ce sont elles qui perdent le plus de leur bord.<br>Spirale, ou feuilles collées une par une : ce sont des feuilles séparées, pas des cahiers pliés. Cet outil ne les prépare pas.</div></details>
       <div class="seg">
       <label class="feuille"><input type="radio" name="assemblage" value="un" checked><span class="nom">Un seul cahier agrafé</span><span class="impact" id="impUn"></span></label>
-      <label class="feuille"><input type="radio" name="assemblage" value="plusieurs"><span class="nom">Plusieurs cahiers</span><span class="impact">Chaque cahier se plie à part, puis tu les couds ou tu les colles au dos.</span></label>
+      <label class="feuille"><input type="radio" name="assemblage" value="plusieurs"><span class="nom">Plusieurs cahiers</span><span class="impact">Chaque cahier se plie à part. Puis tu les couds (coche « Points de couture » plus bas) ou tu les colles au dos.</span></label>
       </div>
       <div id="blocParCahier" hidden>
         <p style="margin-top:10px">Combien de feuilles par cahier ?</p>
@@ -1199,11 +1223,28 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
   <!-- v3.5.1 (Ben, 12/12, 11 h 04 : « archaïque, on passe dans une autre application » ; Codex 14) : un vérificateur.
        En-tête stable, à gauche la fiche du signalement (motif, gravité, geste, aide), à droite la page et sa légende,
        en bas la navigation qui ne bouge pas. -->
+  <dialog id="retourDialog" aria-labelledby="rtTitre">
+    <div class="pdTete"><b id="rtTitre">Ton retour sur l'outil</b><button type="button" id="rtFermer">Fermer</button></div>
+    <form id="rtForm" class="rtCorps">
+      <fieldset class="rtTypes"><legend>C'est quoi ?</legend>
+        <label><input type="radio" name="rtType" value="bloque"><span>Ça bloque</span></label>
+        <label><input type="radio" name="rtType" value="pasCompris"><span>Je ne comprends pas</span></label>
+        <label><input type="radio" name="rtType" value="idee"><span>J'ai une idée</span></label>
+      </fieldset>
+      <label class="rtLabel" for="rtTexte">Explique avec tes mots. <span class="note">Pas obligatoire. Tu peux utiliser la dictée du Mac.</span></label>
+      <textarea id="rtTexte" rows="4"></textarea>
+      <div id="rtCapture" tabindex="0" role="group" aria-label="Capture d'écran, pas obligatoire">Une capture d'écran ? Colle-la ici (Cmd + V). <span class="note">Pas obligatoire.</span></div>
+      <p class="note" id="rtContenu">Le fichier contient ton message et les réglages de l'outil. Pas ton PDF, pas son nom. Rien n'est envoyé par internet.</p>
+      <p class="rtActions"><button type="submit" id="rtEnvoyer" class="gros">Enregistrer mon retour</button></p>
+      <div id="rtFait" role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
   <dialog id="pageDialog" aria-labelledby="pdNom" aria-describedby="pdAnnonce">
     <div class="pdTete"><b id="pdNom">Vérification du PDF</b><button type="button" id="pdFermer">Fermer</button></div>
     <div class="pdMilieu">
       <aside class="pdFiche carte" id="pdFiche">
         <h3 id="pdProbleme"></h3>
+        <p class="note" id="pdContexte"></p>
         <span class="meta"><span class="gravite" id="pdGravite"></span></span>
         <p id="pdGeste"></p>
         <button type="button" class="pdAide" id="pdAide">Voir l'aide</button>
@@ -1230,11 +1271,12 @@ axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
   </details>
 
   <footer>
+  <p class="retourBas"><button type="button" class="ouvrirRetour" id="ouvrirRetourBas">Un souci ? Dis-le</button></p>
   <!-- v3.5 (Ben, 11/12, 9 h 13) : crédits en entier à l'accueil ; une fois dans un mode, un tiroir fermé. Le script ouvre ou ferme le tiroir selon la page. -->
   <details class="credits" id="credits" open><summary>Crédits et licences</summary>
   <!-- v3.5.1 (Ben, 12/12, 10 h 47) : crédits refondus, courts. Pourquoi l'outil existe, ce qu'il fait, le contact bien visible,
        les remerciements précis (la chasse ; des simplifications), la licence et les sources (dépôt public depuis le 11/12). -->
-  <p class="credit"><b>Cahier 75</b>, v3.5.1 · Benoît Lorent, <a href="https://www.leseptantecinq.be/" target="_blank" rel="noopener">ESA Le 75</a>, Bruxelles, 2026.</p>
+  <p class="credit"><b>Cahier 75</b>, v3.5.2 · Benoît Lorent, <a href="https://www.leseptantecinq.be/" target="_blank" rel="noopener">ESA Le 75</a>, Bruxelles, 2026.</p>
   <p>Né des soucis d'imposition rencontrés avec InDesign et la Xerox de l'école. Pour qui débute avec InDesign, bute sur un souci, ou veut réimprimer une feuille sans relancer tout le cahier. Cahier 75 vérifie ton PDF, te montre ce qui pourrait coincer et comment le corriger dans InDesign, puis l'impose.</p>
   <p class="contact"><b>Un bug, une idée, une version améliorée ?</b> Écris-moi : <a href="mailto:benoit.lorent@le75.be">benoit.lorent@le75.be</a> · <a href="mailto:benoit@ostcollective.org">benoit@ostcollective.org</a></p>
   <p>Merci à Corinne Clarysse et <a href="https://www.stluc-bruxelles-esa.be/Belayew" target="_blank" rel="noopener">Nicolas Belayew</a> (<a href="https://shifumi.pierrepapier.studio/printlab-v2/index.php" target="_blank" rel="noopener">Printlab de Saint-Luc</a>) : leur <a href="https://corinneclarysse.be/outils/imposition" target="_blank" rel="noopener">Outil d'imposition simple</a> m'a donné la chasse, et les retours de Nicolas ont beaucoup amélioré l'ergonomie. Merci à eux.</p>
@@ -1572,7 +1614,7 @@ Apache License
 // détecte une perte ; ce n'est pas une garantie générale que le rendu imprimé sera identique.
 // =====================================================================================================
 var MM = 72 / 25.4;
-var VERSION = "v3.5.1"; // une seule source pour le numéro de version (PDF imposé)
+var VERSION = "v3.5.2"; // une seule source pour le numéro de version (PDF imposé)
 var MARGE_PLI = 7; // mm entre le bord de la feuille et les petits traits gris du pli (hors de la bande non imprimable)
 var MARGE_REDUCTION = 5; // mm de blanc gardés autour quand on réduit pour faire tenir (provisoire, comme MARGE_SECURITE)
 // Traits de coupe : ils commencent juste après le fond perdu et s'arrêtent avant la bande que la Xerox
@@ -3065,9 +3107,15 @@ if (typeof module !== "undefined") module.exports = Controle;
   // Livre en plusieurs cahiers (cousus ou collés) : nombre de feuilles par cahier, 0 = un seul cahier agrafé.
   // Seuils (pages) : à partir de SEUIL_EPAIS on prévient (agrafes longues, décalage des pages du milieu) ;
   // au-delà de SEUIL_TROP un seul cahier est déconseillé. Repère de l'atelier : 42 pages, avec de grosses agrafes.
-  var SEUIL_EPAIS = 36, SEUIL_TROP = 44, niveauAssemblage = "ok";
+  var SEUIL_EPAIS = 36, SEUIL_TROP = 40, /* Codex q19-5 : repère atelier 42 p. en 80 g, donc plusieurs cahiers dès 44 */ niveauAssemblage = "ok";
+  // v3.5.2 (Ben, 12/12, 16 h 01) : plus le papier est épais, moins l'agrafeuse de l'atelier en traverse. Les seuils
+  // ci-dessus valent pour le 80 g ; on les réduit à proportion de l'épaisseur (repère 0,1 mm la feuille en 80 g),
+  // arrondis au multiple de 4 en dessous. Estimation à vérifier à l'atelier pour 120 et 160 g.
+  function grammage() { return ZINE ? 0.1 : Number($("papierChasse").value) || 0.1; }
+  function seuilAgrafe(base) { return Math.max(8, Math.floor(base * 0.1 / grammage() / 4) * 4); }
+  function nomGrammage() { return ({ "0.1": "80 g", "0.15": "120 g", "0.2": "160 g" })[String(grammage())] || "épais"; }
   function pagesCahier() { return Math.ceil(analyse.n / 4) * 4; }
-  function blocAssemblageVisible() { return !!analyse && pagesCahier() >= (ZINE ? SEUIL_EPAIS : 24); }
+  function blocAssemblageVisible() { return !!analyse && pagesCahier() >= (ZINE ? SEUIL_EPAIS : Math.min(24, seuilAgrafe(SEUIL_EPAIS))); }
   function parCahier() { return blocAssemblageVisible() && val("assemblage") === "plusieurs" ? Number(val("parCahier")) : 0; }
   function multi() { return parCahier() > 0 && decoupeCahiers(pagesCahier(), parCahier()).length > 1; }
   // Couverture sur un autre papier : seulement pour un livre d'un seul cahier (sinon elle se fait à part).
@@ -3084,12 +3132,14 @@ if (typeof module !== "undefined") module.exports = Controle;
     if (bloc.hidden) return;
     // anomalie 4 (Codex, 01) : le total imposé (blanches et couverture en carton comprises), pas les pages du PDF
     var S0 = seqActuelle(), P = S0 && S0.P ? S0.P : pagesCahier(), F = P / 4, un = val("assemblage") === "un";
-    $("impUn").textContent = P > SEUIL_TROP ? "Déconseillé : au-delà de " + SEUIL_TROP + " pages, un seul cahier tient mal (à l'atelier, la limite a été 42 pages, avec de grosses agrafes)."
-      : P >= SEUIL_EPAIS ? ($("chasse").checked
+    var trop = seuilAgrafe(SEUIL_TROP), epais = seuilAgrafe(SEUIL_EPAIS), g80 = grammage() === 0.1;
+    $("impUn").textContent = P > trop ? "Déconseillé : en " + nomGrammage() + ", au-delà de " + trop + " pages, l'agrafeuse de l'atelier tient mal. Choisis « Plusieurs cahiers »." +
+        (g80 ? " (Repère de l'atelier : 42 pages, grosses agrafes.)" : " (Estimé d'après le 80 g : vérifie à l'atelier.)")
+      : P >= epais ? ($("chasse").checked
         ? "Possible : à l'agrafeuse électrique de l'atelier, prends les agrafes les plus longues. Une fois plié, les pages du milieu dépassent d'environ " + String(Math.round((F - 1) * (ZINE ? 0.1 : Number($("papierChasse").value)) * 10) / 10).replace(".", ",") + " mm : l'outil décale leur contenu vers le pli, la coupe ne mange pas tes images. Garde quand même textes et images à plus de 5 mm du bord extérieur."
         : "Possible : à l'agrafeuse électrique de l'atelier, prends les agrafes les plus longues. Les pages du milieu dépassent d'environ " + String(Math.round((F - 1) * 0.1 * 10) / 10).replace(".", ",") + " mm sur papier 80 g (plus sur papier épais) et le perdent à la coupe : garde textes et images à plus de 5 mm du bord extérieur.")
       : "Le plus simple : toutes les feuilles pliées ensemble, agrafées au pli.";
-    if (un && P >= SEUIL_EPAIS) niveauAssemblage = "attention";
+    if (un && P >= epais) niveauAssemblage = "attention";
     $("titreAssemblage").innerHTML = '<span class="rond ' + niveauAssemblage + '"></span> ';
     $("titreAssemblage").appendChild(document.createTextNode("Ton livre fait " + P + " pages" + (P !== analyse.n ? " (" + analyse.n + " dans ton PDF, " + (P - analyse.n) + " blanches)" : "") + ", soit " + F + " feuilles pliées : comment le relier ?"));
     $("blocParCahier").hidden = un;
@@ -3773,6 +3823,11 @@ if (typeof module !== "undefined") module.exports = Controle;
           var pg = parReglage[r].map(function (x) { return x.page; }).filter(function (v, i, t) { return t.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
           var tr = document.createElement("tr"), c = conseil(r);
           [r, (pg.length > 1 ? pg.length + " pages : " : "page ") + (pg.length > 6 ? pg.slice(0, 6).join(", ") + "…" : pg.join(", ")), c[1]].forEach(function (t, i) { var td = document.createElement("td"); td.textContent = t; if (i === 2 && c[0] === 2) td.className = "ok"; tr.appendChild(td); });
+          // v3.5.2 (Ben, 12/12, 16 h 09) : une visionneuse par réglage, page après page, dans la fenêtre de vérification
+          var bv = document.createElement("button"); bv.type = "button"; bv.className = "voirAutre voirReglage"; bv.textContent = pg.length > 1 ? "voir les " + pg.length + " pages" : "voir la page";
+          bv.setAttribute("aria-label", (pg.length > 1 ? "voir les " + pg.length + " pages " : "voir la page ") + "en " + r);
+          bv.addEventListener("click", function () { var li = bv.closest("li"); diapo.liste = pg.map(function (q) { return { page: q, type: "reglage", titre: r + " : " + c[1], reglage: r, li: li }; }); voirPage(pg[0], "reglage", undefined, 0, li); });
+          tr.children[1].appendChild(document.createElement("br")); tr.children[1].appendChild(bv);
           tab.lastChild.appendChild(tr);
         });
         $("cCouleur").lastChild.lastChild.appendChild(tab);
@@ -3961,7 +4016,7 @@ if (typeof module !== "undefined") module.exports = Controle;
           tx.appendChild(l1);
           notesImage(x, null).forEach(function (t) { var sm = document.createElement("small"); sm.textContent = t; tx.appendChild(sm); });
           if (x.pt) { var bv = document.createElement("button"); bv.type = "button"; bv.className = "voirImage"; bv.textContent = "voir où elle est, page " + x.page;
-            bv.addEventListener("click", function () { voirPage(x.page, "image", x.pt); }); tx.appendChild(bv); }
+            bv.addEventListener("click", function () { voirPage(x.page, "image", x.pt, undefined, bv.closest("li.carte")); }); tx.appendChild(bv); } // v3.5.2 : avec sa carte (fiche et navigation)
           li.appendChild(tx); li._image = x; ul.appendChild(li);
         });
         if (nA > 40) { var plus = document.createElement("li"); plus.textContent = "… et " + (nA - 40) + " autres, avec le même type de problème."; ul.appendChild(plus); }
@@ -4440,7 +4495,13 @@ if (typeof module !== "undefined") module.exports = Controle;
     if (!bloquants.length) {
       var C = r.couleur;
       var perte = C.resultat.icc.length < C.source.icc.length || C.resultat.images.length < C.source.images.length;
-      n.push(ligne("c3", perte ? "bloque" : "ok", perte ? "Contrôle couleur : il manque des éléments" : "Images, profils couleur et tons directs recopiés tels quels, sans conversion"));
+      // v3.5.2 (Ben, 12/12, 16 h 12 ; Codex q19-3) : vert seulement si les couleurs ont été vérifiées et sont bonnes.
+      // Marron si la vérification a trouvé quelque chose ; gris si elle n'a pas été faite (l'outil ne convertit rien, il ne juge pas).
+      var verif = $("verifCouleur").checked, nivC = perte ? "bloque" : !verif ? "neutre" : niveauCouleur === "ok" ? "ok" : "attention";
+      n.push(ligne("c3", nivC, perte ? "Contrôle couleur : il manque des éléments"
+        : nivC === "ok" ? "Couleurs vérifiées, conservées sans conversion"
+        : nivC === "attention" ? "Couleurs conservées sans conversion : à vérifier à l'essai (voir « Couleurs »)"
+        : "Couleurs conservées sans conversion, non vérifiées"));
       r.notes.forEach(function (t) {
         if (/^Réduit à/.test(t) && val("bord") === "reduire") {
           n.push(ligne("c3", "ok", "Contenu réduit à " + (r.echelle * 100).toFixed(1).replace(".", ",") + " % pour éviter les bords non imprimables", "Le cahier plié garde la taille de la feuille pliée ; tes pages sont un peu plus petites dedans."));
@@ -4565,9 +4626,9 @@ if (typeof module !== "undefined") module.exports = Controle;
     var depasse = r.chasse ? r.chasse.max : (fMax - 1) * 0.1, rogne = Math.max(1, Math.ceil(depasse * 2 - 1e-9) / 2);
     return { fMax: fMax, depasse: depasse, rogne: rogne, butee: (G.vertical ? G.ph : G.pw) - rogne };
   }
-  function tableChasse(e, fMax, nbCahiers) {
-    var max = (fMax - 1) * e, d = document.createElement("details"); d.className = "tableChasse";
-    var h = "<summary>Chasse : décalage vers le pli, feuille par feuille" + (nbCahiers > 1 ? " (pareil dans chaque cahier)" : "") + "</summary>";
+  function tableChasse(e, fMax, nbCahiers) { // v3.5.2 : posé dans le tiroir de la ligne « Chasse » (plus de tiroir à part)
+    var max = (fMax - 1) * e, d = document.createElement("div"); d.className = "tableChasse";
+    var h = "<p><b>Décalage feuille par feuille" + (nbCahiers > 1 ? " (pareil dans chaque cahier)" : "") + "</b></p>";
     var rangs = [];
     for (var f = 1; f <= fMax; f++) rangs.push(f);
     if (fMax > 12) rangs = [1, 2, 3, 0, fMax - 1, fMax]; // 0 = « … »
@@ -4784,10 +4845,24 @@ if (typeof module !== "undefined") module.exports = Controle;
   // Codex 14 : l'identité d'un signalement est le couple carte + page (une page peut revenir pour deux motifs)
   var GESTES = [[/moins de 5 mm|au bord/, "Vérifie ce bord sur l'essai imprimé."], [/basse définition/, "Essaie une image source plus grande."],
     [/noir et blanc enregistrée/, "Convertis cette photo en Gray Gamma 2.2."], [/Planches/, "Réexporte en « Pages »."], [/filet/i, "Épaissis ce filet dans ta mise en page."]];
+  function detailPage(p, type) {
+    if (!controle) return "";
+    var pl = function (n, s) { return n + " " + s + (n > 1 ? "s" : ""); };
+    if (type === "reglage") { var e = diapo.liste[diapo.i]; return e && e.reglage ? "Page " + p + " : image en " + e.reglage : ""; }
+    if (type === "image") { var im = (controle.images || []).filter(function (x) { return x.page === p && x.ppi < 150; }); if (!im.length) return "";
+      var mn = Math.round(Math.min.apply(null, im.map(function (x) { return x.ppi; })));
+      return "Page " + p + " : " + pl(im.length, "image") + " à " + mn + " ppi" + (im.length > 1 ? " au plus bas" : "") + (mn < 100 ? ", basse définition" : ", un peu juste"); }
+    if (type === "bord") { var b = (controle.bords || {})[p]; if (!b) return "";
+      return "Page " + p + " : " + [b.textes ? pl(b.textes, "texte") : "", b.images ? pl(b.images, "image") : ""].filter(Boolean).join(" et ") + " à moins de 5 mm du bord"; }
+    if (type === "noir") { var nr = (controle.noirRiche || {})[p]; return nr ? "Page " + p + " : " + nr.n + (nr.n > 1 ? " petits textes" : " petit texte") + " en noir composé" : ""; }
+    if (type === "filet") { var fi = ((controle.filets || {}).fins || {})[p]; return fi !== undefined ? "Page " + p + " : un filet de " + String(Math.round(fi * 100) / 100).replace(".", ",") + " pt" : ""; }
+    return "";
+  }
   function majDiapo(p, typeZone, i, li) {
     if (i === undefined) {
       diapo.liste = listeDiapo();
       i = diapo.liste.findIndex(function (e) { return e.page === p && (li ? e.li === li : e.type === (typeZone || "")); });
+      if (i < 0) i = diapo.liste.findIndex(function (e) { return e.page === p && (!li || e.li === li); });
       if (i < 0) i = diapo.liste.findIndex(function (e) { return e.page === p; });
     }
     diapo.i = i; var n = diapo.liste.length, e = diapo.liste[i], carte = (e && e.li) || li || null;
@@ -4795,7 +4870,9 @@ if (typeof module !== "undefined") module.exports = Controle;
     $("pdPos").textContent = i >= 0 ? "Signalement " + (i + 1) + " / " + n : "";
     $("pdPrec").disabled = i <= 0; $("pdSuiv").disabled = i < 0 || i >= n - 1;
     var titre = e ? e.titre : carte && carte.lastElementChild && carte.lastElementChild.firstChild ? carte.lastElementChild.firstChild.textContent.trim() : "";
-    $("pdProbleme").textContent = titre;
+    // v3.5.2 (Ben, 12/12, 16 h 08) : le titre décrit la page affichée ; le total pour tout le PDF passe en petit dessous
+    var ici = detailPage(p, (e && e.type) || typeZone || "");
+    $("pdProbleme").textContent = ici || titre; $("pdContexte").textContent = ici && titre ? "Dans tout le PDF : " + titre : "";
     var f = $("pdFiche"); f.className = "pdFiche carte" + (carte ? " " + ["aCorriger", "seVerra", "aLEssai", "horsPapier", "bloque"].filter(function (c) { return carte.classList.contains(c); }).join(" ") : "");
     $("pdGravite").textContent = carte && carte.dataset.gravite || ""; $("pdGravite").parentNode.hidden = !(carte && carte.dataset.gravite);
     var g = GESTES.filter(function (x) { return x[0].test(titre); })[0]; $("pdGeste").textContent = g ? g[1] : "";
@@ -5000,10 +5077,11 @@ if (typeof module !== "undefined") module.exports = Controle;
     var resume = document.createElement("ul"); resume.className = "controle"; resume.style.marginBottom = "8px";
     resume.innerHTML = "";
     $("apercu").appendChild(resume);
-    if (r.chasse && fMax > 1) ap.appendChild(tableChasse(r.chasse.e, fMax, r.nbCahiers));
-    function info(t, d) { var li = document.createElement("li"); li.innerHTML = '<span class="rond ok"></span><span></span>'; li.lastChild.textContent = t;
-      if (d) { var dd = document.createElement("details"); dd.className = "pourquoi"; dd.innerHTML = "<summary>Comment ?</summary>"; var tr = document.createElement("div"); tr.className = "tiroir"; tr.textContent = d; dd.appendChild(tr); li.lastChild.appendChild(dd); } resume.appendChild(li); }
-    info("Pli : au milieu de la feuille, " + (G.vertical ? "à l'horizontale" : "à la verticale") + " (ligne rouge en pointillé).",
+    // v3.5.2 (Ben, 12/12, 16 h 05 : « double répétition ») : une ligne courte par geste, le détail dans « Comment ? » ;
+    // le tableau de la chasse va dans le tiroir de la ligne « Chasse », plus de second tiroir à part.
+    function info(t, d, extra) { var li = document.createElement("li"); li.innerHTML = '<span class="rond ok"></span><span></span>'; li.lastChild.textContent = t;
+      if (d) { var dd = document.createElement("details"); dd.className = "pourquoi"; dd.innerHTML = "<summary>Comment ?</summary>"; var tr = document.createElement("div"); tr.className = "tiroir"; tr.textContent = d; dd.appendChild(tr); if (extra) tr.appendChild(extra); li.lastChild.appendChild(dd); } resume.appendChild(li); }
+    info("Pli : la ligne rouge en pointillé, " + (G.vertical ? "à l'horizontale" : "à la verticale") + ".",
       G.reperes ? "De petits traits pointillés sont imprimés en haut et en bas, hors de tes pages : plie dessus."
                 : "Deux tout petits traits gris clair (3 mm, très fins) sont imprimés sur le pli, en haut et en bas : plie dessus, pas sur les bords de la feuille. La machine ne centre pas l'impression au millimètre près, donc les bords ne sont pas un bon repère.");
     // v3.4 (10/12, Ben, 18 h 58) : si les traits de coupe ne tiennent pas, on le dit ; et même sans coupe, plié, le bord
@@ -5011,14 +5089,15 @@ if (typeof module !== "undefined") module.exports = Controle;
     var sansTraits = $("reperes").checked && !G.reperes, mmTxt = function (v) { return String(Math.round(v * 10) / 10).replace(".", ","); };
     var RO = rogneOuverture(r), rogne = RO.rogne;
     var conseilRogne = fMax > 1 ? "Plié, les feuilles du milieu dépassent un peu côté ouverture (jusqu'à " + mmTxt(RO.depasse) + " mm). Pour un bord net, rogne " + mmTxt(rogne) + " mm au massicot, tout le cahier plié d'un coup : dos du cahier contre la butée, butée à " + mmTxt(RO.butee) + " mm. Tu enlèves surtout la bande que la Xerox n'imprime pas." : "";
-    info(coupe ? (G.reperes ? "Coupe : au massicot, sur les traits de coupe (traits noirs aux coins)." : "Coupe : au massicot, au bord de tes pages." + (sansTraits ? " Pas de traits de coupe : pas la place sur cette feuille." : ""))
-               : "Coupe : aucune. Ton cahier plié fait la taille de la feuille pliée." + (sansTraits ? " Pas de traits de coupe : pas la place." : "") + (fMax > 1 ? " Pour un bord net, rogne " + mmTxt(rogne) + " mm côté ouverture." : ""),
-      coupe ? (G.fp > 0.1 ? "Le fond perdu (zone hachurée) part à la coupe." : "Ta feuille est plus grande que ton cahier : la marge blanche part à la coupe.") + (sansTraits ? " Sans traits, mesure au réglet le format fini de tes pages (" + mmTxt(G.pw) + " × " + mmTxt(G.ph) + " mm), ou règle la butée du massicot sur ces mesures." : "") : conseilRogne);
+    info(coupe ? (sansTraits ? "Coupe : au massicot. Pas de traits : mesure au réglet " + mmTxt(G.pw) + " × " + mmTxt(G.ph) + " mm." : G.reperes ? "Coupe : au massicot, sur les traits noirs aux coins." : "Coupe : au massicot, au bord de tes pages.")
+               : "Coupe : aucune." + (fMax > 1 ? " Pour un bord net, rogne " + mmTxt(rogne) + " mm côté ouverture." : ""),
+      (coupe ? (G.fp > 0.1 ? "Le fond perdu (zone hachurée) part à la coupe." : "Ta feuille est plus grande que ton cahier : la marge blanche part à la coupe.") + (sansTraits ? " Pas de traits de coupe : pas la place sur cette feuille. Mesure au réglet le format fini de tes pages (" + mmTxt(G.pw) + " × " + mmTxt(G.ph) + " mm), ou règle la butée du massicot sur ces mesures." : "")
+             : "Ton cahier plié fait la taille de la feuille pliée." + (sansTraits ? " Pas de traits de coupe : pas la place." : "") + (conseilRogne ? " " + conseilRogne : "")) || null);
     // v3.5 (lot 4, Ben : fusion) : « Impression à 100 %… obligatoire » est dans l'étape « Taille réelle » de l'essai, avec sa raison, et rappelée pour la série
-    if (r.nbCahiers > 1) info(r.nbCahiers + " cahiers : " + r.cahiers.map(function (f) { return f + " feuille" + (f > 1 ? "s" : ""); }).join(" + ") + ". Chacun se plie à part.",
+    if (r.nbCahiers > 1) info(r.nbCahiers + " cahiers de " + r.cahiers.join(" + ") + " feuilles, pliés à part.",
       r.reperesOrdre ? "Sur le pli, à l'extérieur de chaque cahier, de petits points donnent son numéro : 1 point pour le cahier 1, 2 points pour le cahier 2…" : "Pas de numéro au dos : note-le au crayon dans le pli de chaque cahier.");
     // v3.5 (lot 4) : « Agrafes » est un geste de finition : dans « Imprime et termine » (Codex 02-21) ; le tapis garde ce qui explique le dessin
-    if (r.chasse) info("Chasse compensée pour du papier " + ({ "0.1": "80 g", "0.15": "120 g", "0.2": "160 g" }[String(r.chasse.e)] || r.chasse.e + " mm") + " : les pages sont décalées vers le pli, jusqu'à " + String(r.chasse.max).replace(".", ",") + " mm pour la feuille du milieu.", "Plié, le cahier s'épaissit et les feuilles du milieu dépassent côté ouverture. Avec ce décalage, après la coupe, les marges extérieures restent régulières" + (G.reperes && coupe ? " : coupe tout le cahier plié d'un coup, sur les traits de la feuille du dessus." : ".") + (ZINE ? " En fanzine, l'outil compte du papier 80 g." : " Papier plus épais ? " + (val("format") === "perso" ? "Choisis son grammage sous la taille de ta feuille." : "Change-le dans Plus d'options, ligne « Compenser la chasse ».")));
+    if (r.chasse) info("Chasse : pages décalées vers le pli, jusqu'à " + String(r.chasse.max).replace(".", ",") + " mm au milieu (papier " + ({ "0.1": "80 g", "0.15": "120 g", "0.2": "160 g" }[String(r.chasse.e)] || r.chasse.e + " mm") + ").", "Plié, le cahier s'épaissit et les feuilles du milieu dépassent côté ouverture. Avec ce décalage, après la coupe, les marges extérieures restent régulières" + (G.reperes && coupe ? " : coupe tout le cahier plié d'un coup, sur les traits de la feuille du dessus." : ".") + (ZINE ? " En fanzine, l'outil compte du papier 80 g." : " Papier plus épais ? " + (val("format") === "perso" ? "Choisis son grammage sous la taille de ta feuille." : "Change-le dans Plus d'options, ligne « Compenser la chasse ».")), fMax > 1 ? tableChasse(r.chasse.e, fMax, r.nbCahiers) : null);
     if (Cp) info("2 exemplaires par feuille : coupe chaque feuille en deux, au massicot, sur les deux petits traits gris des bords (ligne grise en pointillé fin).", "Coupe avant de plier. Ensuite, chaque moitié se plie et s'assemble comme un cahier normal.");
     var grille = document.createElement("div"); grille.className = "grillePlanches"; ap.appendChild(grille);
     r.faces.forEach(function (F, iFace) {
@@ -5190,10 +5269,15 @@ if (typeof module !== "undefined") module.exports = Controle;
   // Plusieurs cahiers : comment séparer les feuilles sorties de la machine, puis plier et empiler.
   function texteCahiers(r) {
     var debut = 1, parts = r.cahiers.map(function (f, i) { var t = "feuilles " + debut + (f > 1 ? " à " + (debut + f - 1) : "") + " = cahier " + (i + 1); debut += f; return t; });
-    return "Les feuilles sortent dans l'ordre. Sépare-les en <b>" + r.nbCahiers + " cahiers</b> : " + parts.join(", ") + ". Plie chaque cahier à part" +
-      (r.geometrie.pliInterne ? ", sur les petits traits du pli" : "") + ", sa première feuille à l'extérieur. Empile les cahiers dans l'ordre" +
-      (r.reperesOrdre ? " : 1 point au dos du cahier 1, 2 points au dos du cahier 2…" : "") + ". Ensuite, couds-les ensemble ou colle-les au dos (pas d'agrafes)." +
-      (r.couture ? " Pour coudre : ouvre chaque cahier en son milieu ; " + r.couture.length + " petits points gris sont sur le pli. Perce-les de l'intérieur vers l'extérieur, avec une aiguille ou un poinçon, puis couds." : "");
+    // v3.5.2 (Ben, 12/12, 16 h 04) : une action par étape, et la couture dite en clair (où percer, combien de trous)
+    var c = r.couture, ecart = c && c.length > 2 ? Math.round(c[1] - c[0]) : 0;
+    return ["Les feuilles sortent dans l'ordre. Sépare-les en <b>" + r.nbCahiers + " cahiers</b> : " + parts.join(", ") + ".",
+      "Plie chaque cahier à part" + (r.geometrie.pliInterne ? ", sur les petits traits du pli" : "") + ", sa première feuille à l'extérieur.",
+      "Empile les cahiers dans l'ordre" + (r.reperesOrdre ? " : 1 point au dos du cahier 1, 2 points au dos du cahier 2…" : "") + ".",
+      c ? "Couture : ouvre chaque cahier en son milieu. Sur le pli, <b>" + c.length + " petits points gris</b> : à " + mm(c[0]) + " mm de la tête et du pied" + (ecart ? ", puis tous les " + ecart + " mm environ" : "") + ".||Ce sont les mêmes points dans tous les cahiers : les trous tombent en face les uns des autres."
+        : "Pour coudre, coche « Points de couture », à l'étape 2 « Ton livre » : l'outil imprime où percer.",
+      c ? "Perce chaque point avec une aiguille ou un poinçon, de l'intérieur vers l'extérieur." : null,
+      c ? "Couds les cahiers ensemble, au point de chaînette." : "Ou colle les cahiers au dos. Pas d'agrafes : le livre est trop épais."].filter(Boolean);
   }
   // Feuille d'essai : la première feuille dont le recto et le verso portent chacun au moins une page. Avec la feuille 1,
   // un PDF de 5 ou 6 pages (ou une couverture en carton) donne un verso blanc : impossible de vérifier le sens du verso.
@@ -5278,9 +5362,9 @@ if (typeof module !== "undefined") module.exports = Controle;
         texteRetournement(r),
         nf > 2 ? "Pages du PDF à imprimer : d'abord <b>" + essai.de + " à " + essai.a + "</b>, c'est l'essai" + (essai.k > 1 ? " (la feuille 1 a un verso blanc, elle ne montrerait rien)" : "") + ". Vérifie-le. Ensuite : <b>" + essai.reste + "</b>." : "Une seule feuille : imprime les pages 1 à 2.",
         "@@suite@@", // v3.5 (lot 4, Codex 01-F4 et 02-23) : ce qui suit va dans « 2. Imprime le reste et plie »
-        r.nbCahiers > 1 ? texteCahiers(r) :
+        ...(r.nbCahiers > 1 ? texteCahiers(r) : [
         (nf > 2 ? "Empile les feuilles dans l'ordre, feuille 1 dessus. Plie-les ensemble" : "Plie la feuille en deux") +
-          (r.geometrie.pliInterne ? " <b>sur les petits traits du pli</b>, pas sur les bords de la feuille." : r.geometrie.reperes ? " sur les petits traits pointillés, en haut et en bas." : " au milieu.") + " Agrafe au pli si tu veux.",
+          (r.geometrie.pliInterne ? " <b>sur les petits traits du pli</b>, pas sur les bords de la feuille." : r.geometrie.reperes ? " sur les petits traits pointillés, en haut et en bas." : " au milieu.") + " Agrafe au pli si tu veux."]),
         aCouper ? "Ta feuille est plus grande que ton cahier : tu peux le garder tel quel (cahier plus grand, avec une marge blanche), ou couper au massicot après pliage" + (avecTraits ? " sur les traits de coupe" : " au bord de tes pages") + " pour obtenir <b>" + r.geometrie.pw.toFixed(0) + " × " + r.geometrie.ph.toFixed(0) + " mm</b>." : null,
         // v3.4 (10/12, Ben) : un fanzine plié se rogne aussi de 1 ou 2 mm côté ouverture, pour un bord net
         !aCouper && rogneOuverture(r).fMax > 1 ? "Pour un bord net (conseillé) : rogne <b>" + String(rogneOuverture(r).rogne).replace(".", ",") + " mm</b> côté ouverture au massicot, tout le cahier plié d'un coup. Dos du cahier contre la butée, butée à <b>" + String(Math.round(rogneOuverture(r).butee * 10) / 10).replace(".", ",") + " mm</b>." : null
@@ -5314,7 +5398,7 @@ if (typeof module !== "undefined") module.exports = Controle;
         : (couv ? "Ton cahier tient sur une seule feuille, celle de la couverture : mets ton papier de couverture dans le <b>bac 5</b>, indique sa taille et son type sur l'écran de la Xerox, et imprime les pages <b>1 à 2</b>" + (couvSimple() ? " (la page 1 seulement, recto verso désactivé)" : "") + ", autant de copies que de cahiers."
                 : "Ton cahier tient sur une feuille : l'essai est déjà ton premier exemplaire."),
       couv && nbFaces > 2 ? "Glisse chaque intérieur dans sa couverture. Marque d'abord le pli de la couverture avec un plioir." : null,
-      r.nbCahiers > 1 ? texteCahiers(r) : nbFaces > 2 && !couv ? "Empile les feuilles d'un cahier dans l'ordre, feuille 1 à l'extérieur, et plie-les ensemble." : null,
+      ...(r.nbCahiers > 1 ? texteCahiers(r) : [nbFaces > 2 && !couv ? "Empile les feuilles d'un cahier dans l'ordre, feuille 1 à l'extérieur, et plie-les ensemble." : null]),
       r.nbCahiers > 1 ? null : "Agrafes : si tu en mets, sur le pli, environ au quart et aux trois quarts (repères gris).||L'outil ne s'occupe pas de l'agrafage.",
       aCouper ? "Coupe au massicot, <b>après</b> le pliage (et " + (r.nbCahiers > 1 ? "la couture ou le collage" : "l'agrafage si tu agrafes") + "), toutes les feuilles " + (r.nbCahiers > 1 ? "du livre" : "du cahier") + " ensemble : " +
         (avecTraits ? "suis les traits de coupe de la feuille du dessus" : "suis le bord de tes pages") + " (format fini : <b>" + r.geometrie.pw.toFixed(0) + " × " + r.geometrie.ph.toFixed(0) + " mm</b>)" + ", d'abord le côté opposé au pli, puis le haut et le bas." : null,
@@ -5324,6 +5408,54 @@ if (typeof module !== "undefined") module.exports = Controle;
 
   // Revue finale (12/12) : quand l'outil a réduit ou agrandi les pages, l'élève garde quand même 100 % dans Acrobat
   function dejaEchelle(r) { var k = Math.round(r.echelle * 100); return Math.abs(r.echelle - 1) < 0.001 ? "" : " Garde 100\u00a0% : " + (k < 100 ? "la réduction est déjà faite" : "l'agrandissement est déjà fait") + " dans ce PDF."; } // Codex 18-B2 : aucun nombre à recopier
+  // v3.5.2 : retour sur l'outil. Un clic, une phrase si on veut, et un seul fichier HTML dans Téléchargements,
+  // avec les réglages du moment. Rien n'est envoyé (l'outil reste hors ligne) ; ni le contenu ni le nom du PDF n'y sont.
+  (function () {
+    var dlg = $("retourDialog"), capture = null, ouvreur = null;
+    function ouvrir(e) { ouvreur = e.currentTarget; $("rtFait").textContent = ""; if (dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", ""); }
+    function fermer() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); if (ouvreur) ouvreur.focus(); }
+    $("ouvrirRetour").addEventListener("click", ouvrir); $("ouvrirRetourBas").addEventListener("click", ouvrir); $("rtFermer").addEventListener("click", fermer);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) fermer(); });
+    dlg.addEventListener("paste", function (e) {
+      var it = Array.prototype.filter.call((e.clipboardData || {}).items || [], function (x) { return /^image\//.test(x.type); })[0]; if (!it) return;
+      e.preventDefault(); var fr = new FileReader(); fr.onload = function () { capture = fr.result; var z = $("rtCapture"); z.innerHTML = "Capture ajoutée."; var im = document.createElement("img"); im.alt = "Ta capture d'écran"; im.src = capture; z.appendChild(im); };
+      fr.readAsDataURL(it.getAsFile());
+    });
+    function sansNom(t) { return nom && nom !== "document.pdf" ? String(t).split(nom).join("[ton PDF]").split(nom.replace(/\.pdf$/i, "")).join("[ton PDF]") : String(t); }
+    function contexte() {
+      var vis = function (e) { return e && (!e.checkVisibility || e.checkVisibility()); }, c = { version: VERSION, date: new Date().toISOString(), mode: ZINE ? "fanzine" : "edition", accueil: document.body.classList.contains("accueil"),
+        ecran: window.innerWidth + " × " + window.innerHeight, navigateur: navigator.userAgent, etapes: JSON.parse(JSON.stringify(etat)), reglages: {}, cases: {}, cartes: [] };
+      if (ZINE) c.forme = forme();
+      RADIOS_EDITION.concat(["typeZine"]).forEach(function (n) { c.reglages[n] = val(n); });
+      CASES_EDITION.concat(["verifCouleur", "deuxEx"]).forEach(function (id) { if ($(id)) c.cases[id] = $(id).checked; });
+      if (analyse) c.pdf = { pages: analyse.n, formatMm: mm(analyse.trim.w / MM) + " × " + mm(analyse.trim.h / MM) };
+      c.etat = sansNom($("etatTitre").textContent); var sy = document.querySelector("#dl .synthese"); if (sy) c.resultat = sansNom(sy.textContent);
+      ["c1", "cCouleur", "cc", "c2", "c3"].forEach(function (id) { var ul = $(id); if (!ul) return; Array.prototype.forEach.call(ul.children, function (li) {
+        if (!vis(li) || !(li.classList.contains("attention") || li.classList.contains("bloque"))) return; var sp = li.lastElementChild, t = sp && sp.firstChild ? sp.firstChild.textContent.trim() : "";
+        if (/^Pas (un|des) PDF/.test(t)) t = t.split(" : ")[0]; c.cartes.push({ etape: id, niveau: li.classList.contains("bloque") ? "bloque" : "attention", gravite: li.dataset.gravite || "", titre: sansNom(t) }); }); });
+      var d = document.querySelector("dialog[open]:not(#retourDialog)"); if (d) c.fenetreOuverte = d.id;
+      return c;
+    }
+    var NOMS = { bloque: "Ça bloque", pasCompris: "Je ne comprends pas", idee: "J'ai une idée", "": "Sans catégorie" };
+    $("rtForm").addEventListener("submit", function (e) {
+      e.preventDefault(); var ech = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+      var type = (document.querySelector('input[name="rtType"]:checked') || {}).value || "", r = { format: "cahier75-retour-1", type: type, message: $("rtTexte").value.trim(), capture: !!capture, contexte: contexte() };
+      var d = new Date(), p2 = function (n) { return (n < 10 ? "0" : "") + n; }, id = Math.random().toString(16).slice(2, 6);
+      var fichier = "retour_Cahier75_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "_" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()) + "_" + id + ".html";
+      var h = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Retour Cahier 75 · ' + ech(NOMS[type]) + '</title><style>body{font:16px/1.5 Helvetica,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}h1{font-size:22px}pre{white-space:pre-wrap;background:#f2f2f2;padding:12px;font-size:13px}img{max-width:100%;border:1px solid #999}</style></head><body>' +
+        "<h1>" + ech(NOMS[type]) + "</h1><p><b>Cahier 75 " + ech(VERSION) + "</b> · " + ech(r.contexte.mode) + (r.contexte.forme ? ", " + ech(r.contexte.forme) : "") + " · " + ech(d.toLocaleString("fr-BE")) + "</p>" +
+        "<h2>Message</h2><p>" + (r.message ? ech(r.message).replace(/\n/g, "<br>") : "(aucun)") + "</p>" + (capture ? '<h2>Capture</h2><img alt="Capture" src="' + capture + '">' : "") +
+        "<h2>Ce que l'outil affichait</h2><p>" + ech(r.contexte.etat || "(accueil)") + "</p><ul>" + r.contexte.cartes.map(function (k) { return "<li>" + ech(k.niveau + " · " + k.titre) + "</li>"; }).join("") + "</ul>" +
+        '<h2>Données</h2><pre>' + ech(JSON.stringify(r, null, 1)) + '</pre><script type="application/json" id="retour">' + JSON.stringify(r).replace(/</g, "\\u003c") + "</" + "script></body></html>";
+      var a = document.createElement("a"), u = URL.createObjectURL(new Blob([h], { type: "text/html" })); a.href = u; a.download = fichier; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      // Hors ligne : l'outil n'envoie rien. L'élève transmet le fichier, d'une des deux façons.
+      $("rtFait").innerHTML = "<p><b>C'est enregistré.</b> Le fichier est dans ton dossier <b>Téléchargements</b> :<br><span class=\"nw\">" + ech(fichier) + "</span></p>" +
+        "<p>Maintenant, donne-le :</p><ul><li>dépose-le dans le dossier de l'atelier ;</li><li>ou envoie-le en pièce jointe à <b>benoit.lorent@le75.be</b>.</li></ul>" +
+        "<p class=\"note\">Un autre souci ? Tu peux refaire un retour : chaque retour fait un nouveau fichier.</p>";
+      $("rtFait").scrollIntoView({ block: "nearest" });
+      $("rtTexte").value = ""; capture = null; $("rtCapture").innerHTML = 'Une capture d\'écran ? Colle-la ici (Cmd + V). <span class="note">Pas obligatoire.</span>'; var ck = document.querySelector('input[name="rtType"]:checked'); if (ck) ck.checked = false;
+    });
+  })();
   var CORRECTIONS = {
     q1: "Change le retournement (bord court ↔ bord long), puis refais l'essai avec une nouvelle feuille.",
     q2: "Vérifie que tu imprimes bien le fichier que tu as téléchargé (son nom contient CAHIER, MINIZINE, LEPORELLO ou MEANDRE), et pas ton PDF d'origine. Vérifie aussi « Taille réelle » et le recto verso.",
@@ -5467,7 +5599,12 @@ if (typeof module !== "undefined") module.exports = Controle;
   function majVerrous() {
     var avant = !telecharge, v4 = $("verrouE4"), questions = ["q1", "q2", "q3"].some(function (k) { return !$(k).hidden; });
     // Codex 11 (§ 2) : avant, le geste à faire ; après, où répondre (sans cadenas) ; rien s'il n'y a pas de questions
-    v4.textContent = avant ? "Télécharge le PDF à imprimer pour commencer l'essai." : "Après avoir imprimé la feuille d'essai, réponds ici.";
+    // v3.5.2 (Ben, 12/12, 16 h 03) : le cadenas mène au téléchargement (le même PDF : l'essai, ce sont ses pages 1 à 2)
+    if (avant) { // le bouton cherche le lien au clic : il peut naître après ce rendu
+      v4.textContent = "Pour commencer l'essai : ";
+      var bt = document.createElement("button"); bt.type = "button"; bt.className = "bouton"; bt.textContent = "Télécharger le PDF à imprimer";
+      bt.addEventListener("click", function () { var a = $("dl").querySelector("a"); if (a) a.click(); else $("dl").scrollIntoView({ block: "center" }); }); v4.appendChild(bt);
+    } else v4.textContent = "Après avoir imprimé la feuille d'essai, réponds ici.";
     v4.classList.toggle("ouvert", !avant); v4.hidden = !avant && !questions;
     var finOk = !avant && etat.e4 === "ok";
     $("e5").classList.toggle("avantEssai", !finOk); // Codex 12-4 : la série reste lisible mais passe au second plan avant l'essai

@@ -1,11 +1,11 @@
-# Cahier 75 · dernière version : v3.5.1
+# Cahier 75 · dernière version : v3.5.2
 
 **Pour la télécharger :**
 1. Clique sur [`Cahier75.html`](Cahier75.html), dans la liste des fichiers au-dessus.
 2. En haut à droite du fichier, clique sur la flèche vers le bas (« Download raw file »).
 3. Ouvre le fichier téléchargé dans Chrome ou Firefox. Il marche sans internet.
 
-`Cahier75.html` est toujours la dernière version (v3.5.1, 12 décembre 2026). L'outil est mis à jour après les retours des étudiant·es et des workshops. Ta version est écrite sur l'accueil de l'outil, dans « Mises à jour ».
+`Cahier75.html` est toujours la dernière version (v3.5.2, 12 décembre 2026). L'outil est mis à jour après les retours des étudiant·es et des workshops. Ta version est écrite sur l'accueil de l'outil, dans « Mises à jour ».
 
 ESA Le 75, Bruxelles.
 
