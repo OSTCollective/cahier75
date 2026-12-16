@@ -1,49 +1,68 @@
-# Cahier 75 · dernière version : v3.5.2
+# Cahier 75
 
-**Pour la télécharger :**
-1. Clique sur [`Cahier75.html`](Cahier75.html), dans la liste des fichiers au-dessus.
-2. En haut à droite du fichier, clique sur la flèche vers le bas (« Download raw file »).
-3. Ouvre le fichier téléchargé dans Chrome ou Firefox. Il marche sans internet.
+Imposeur de PDF pour fanzines et livres, en un seul fichier HTML qui fonctionne hors ligne.
+Il vérifie le PDF, place les pages sur les feuilles et guide l'impression, le pliage et la reliure.
+Il a été conçu pour l'atelier de l'ESA Le 75 (Bruxelles).
 
-`Cahier75.html` est toujours la dernière version (v3.5.2, 12 décembre 2026). L'outil est mis à jour après les retours des étudiant·es et des workshops. Ta version est écrite sur l'accueil de l'outil, dans « Mises à jour ».
+**Version courante : v4.0** (16/12/2026). Notes de version : [`CHANGELOG.md`](CHANGELOG.md).
 
-ESA Le 75, Bruxelles.
+## Télécharger
 
-Cahier 75 est un seul fichier HTML. Il transforme un PDF de pages (A5, A4…) en un PDF de feuilles prêtes à imprimer, à plier et à relier. On s'en sert pour un fanzine, un cahier, un livre d'artiste. Il contrôle le PDF, dit ce qui ne va pas et donne chaque fois la manipulation pour corriger dans InDesign ou Acrobat, avec les vrais noms de menus.
+- **Archive** : page [Releases](https://github.com/OSTCollective/cahier75/releases/latest), fichier `Cahier75_v4.0.zip`. Il contient l'outil, un LISEZMOI et la licence.
+- **Fichier seul** : ouvre [`Cahier75.html`](Cahier75.html), puis « Download raw file ».
+
+Contrôle d'intégrité : [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 ## Utiliser
 
-1. Télécharge **`Cahier75.html`** (voir plus haut), puis ouvre-le dans un navigateur récent (Chrome, Firefox, Edge ; Safari pas encore testé).
-2. Choisis « Fanzine » ou « Édition », puis dépose ton PDF.
-3. Lis les contrôles, corrige si besoin, puis télécharge le PDF à imprimer.
-4. Imprime d'abord la feuille d'essai que l'outil t'indique, puis le reste.
+1. Ouvre `Cahier75.html` dans Chrome, Brave ou Edge. Rien à installer.
+2. Choisis Fanzine ou Édition, puis dépose un PDF exporté en pages (pas en planches).
+3. Suis les 7 étapes. Imprime la feuille d'essai, vérifie-la, puis lance la série.
 
-L'outil fonctionne hors ligne. Ton fichier reste sur ton ordinateur : rien n'est envoyé ni partagé, et il n'y a rien à installer.
+Le PDF reste sur l'ordinateur. La seule requête réseau lit [`VERSION.txt`](VERSION.txt) pour signaler une version plus récente.
 
-Formes de fanzine :
-- cahier plié ;
-- mini-zine (8 pages, ou 9 avec une affiche au dos) ;
-- leporello et méandre, encore *à l'essai sur papier*. Leporello recto verso : bientôt.
+## Ce que fait l'outil
 
-Les conseils d'impression sont écrits pour la Xerox AltaLink de l'école et pour Acrobat. Sur une autre machine, les principes restent vrais, mais les noms des menus changent.
+| | |
+|---|---|
+| Formes | Édition : cahier agrafé, couture 3 ou 5 trous, reliure japonaise, plusieurs cahiers, couverture sur papier à part. Fanzine : cahier, mini-zine, leporello, méandre. |
+| Contrôles | Format et zone de coupe des pages, fond perdu, textes près de la coupe ou du pli, définition des images, profils couleur, petits textes en quatre encres, filets fins, annotations. |
+| Sorties | PDF imposé, feuille d'essai à part, rapport `.txt` des points à vérifier. |
+| Aides | Gestes InDesign et Acrobat avec les noms de menus, en texte ou en dessin. Consignes pour les autres logiciels. |
 
-## Versions
+## Limites connues
 
-- Ce qui change : [`CHANGELOG.md`](CHANGELOG.md).
-- Les versions précédentes : dossier [`archives/`](archives/), des prototypes v0 à la v3.5. Chaque fichier garde son nom d'origine.
-- Les empreintes : [`SHA256SUMS.txt`](SHA256SUMS.txt).
-- Tout d'un coup (toutes les versions, essais compris, et les notes détaillées) : [`telechargements/cahier75_versions_v3.5.zip`](telechargements/cahier75_versions_v3.5.zip).
+- Réglé pour la Xerox AltaLink de l'école : bord non imprimé, bac 5, noms des réglages. Sur une autre imprimante, l'imposition reste juste, mais vérifie les marges et le recto verso sur l'essai.
+- Leporello et méandre : pas encore validés sur papier.
+- Safari : pas testé avec la v4.0.
+- Les fonds de couleur au bord ne sont pas contrôlés : vérifie-les sur l'essai.
 
-## Code
+## Structure du dépôt
 
-Le code est lisible dans le fichier HTML lui-même. Les sources de développement et les tests seront publiés ici après les essais à l'atelier.
+```
+Cahier75.html      version courante
+VERSION.txt        numéro lu par l'outil
+CHANGELOG.md       notes de version
+SHA256SUMS.txt     empreintes de tous les fichiers HTML
+LICENCE.txt        PolyForm Noncommercial 1.0.0 (archives : MIT)
+archives/          versions précédentes, des prototypes à la v3.5.2
+telechargements/   lot des versions jusqu'à la v3.5
+```
 
-Code libre, licence MIT (voir [`LICENCE.txt`](LICENCE.txt)) : prends-le, modifie-le, fais-en ton outil, partage tes modifs. Les crédits des bibliothèques intégrées sont dans le fichier : pdf-lib, pako et tslib, sous licence MIT, Zlib ou 0BSD, et pdf.js, sous licence Apache 2.0.
+## Licence
+
+**Fais-en ce que tu veux : utilise-le, modifie-le, partage-le. Une seule limite : pas d'usage commercial.**
+Depuis la v4.0, le code est sous [PolyForm Noncommercial 1.0.0](LICENCE.txt). Les versions d'`archives/` restent sous MIT.
+Les bibliothèques intégrées gardent leur licence : pdf-lib, pako et tslib (MIT, Zlib, 0BSD), pdf.js (Apache 2.0).
 
 ## Crédits
 
-- Conception et direction : Benoît Lorent, prof d'image numérique à l'ESA Le 75.
-- Code écrit avec l'assistance de Claude (Anthropic), relectures avec ChatGPT et Codex (OpenAI).
-- L'« Outil d'imposition simple » de Corinne Clarysse et Nicolas Belayew (Printlab de Saint-Luc) a inspiré la chasse feuille par feuille et l'exemple de 8 pages : les idées sont reprises, pas le code.
+- Conception : Benoît Lorent, ESA Le 75.
+- Code écrit avec l'assistance de Claude (Anthropic) ; relectures avec ChatGPT et Codex (OpenAI).
+- Corinne Clarysse et Nicolas Belayew (Printlab de Saint-Luc) : leur « Outil d'imposition simple » a inspiré la chasse et l'exemple de 8 pages. Les idées sont reprises, pas le code.
+- [Mathieu Lecouturier](https://lecouturier.be/) : retours sur l'ergonomie et les objectifs du projet.
 
-Un bug, une idée, une version améliorée ? benoit.lorent@le75.be · benoit@ostcollective.org
+## Contact
+
+Bug, idée, version modifiée : benoit.lorent@le75.be · benoit@ostcollective.org.
+Dans l'outil, le bouton « Un souci ou une idée ? » prépare un fichier de retour à joindre.

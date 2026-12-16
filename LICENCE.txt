@@ -1,16 +1,32 @@
 Cahier 75, imposeur de cahiers — Manuel 75
 Copyright (c) 2026 Benoît Lorent, ESA Le 75 (Bruxelles)
 
+Required Notice: Copyright (c) 2026 Benoît Lorent, ESA Le 75 (Bruxelles) — https://github.com/OSTCollective/cahier75
+
 En bref (français) :
-Ce code est libre, sous licence MIT. Prends-le, modifie-le, fais-en ton outil,
-dans ton école, ton atelier ou ton collectif. La seule obligation : garder cette
-notice de copyright et de licence dans les copies.
+À partir de la v4.0, Cahier 75 est sous licence PolyForm Noncommercial 1.0.0.
+Pour tout usage non commercial (école, atelier, collectif, recherche, projet
+perso), prends-le, modifie-le, fais-en ton outil, partage tes modifs.
+Quand tu le partages, joins ces conditions (ou leur adresse) et la ligne
+« Required Notice » ci-dessus.
+Un usage commercial n'est pas couvert : demande d'abord.
 Ce n'est pas une obligation, c'est une envie : si tu l'améliores ou si tu trouves
 un bug, partage-le. On avance mieux à plusieurs qu'en parallèle.
-Contact : benoit.lorent@le75.be
+Contact : benoit.lorent@le75.be · benoit@ostcollective.org
 
 ----------------------------------------------------------------------------
-MIT License (texte faisant foi)
+Texte faisant foi (v4.0 et suivantes)
+
+PolyForm Noncommercial License 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0
+Texte complet : https://polyformproject.org/licenses/noncommercial/1.0.0.txt
+
+----------------------------------------------------------------------------
+Versions publiées avant la v4.0 (dossier archives/, des prototypes à la v3.5.2)
+
+Elles ont été publiées sous licence MIT et le restent. Texte de cette licence :
+
+MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -38,9 +54,12 @@ complet dans le fichier HTML) :
 - @pdf-lib/upng 1.0.1 — (c) 2017 Photopea — MIT
 - pako 1.0.11 — (c) 2014-2017 Vitaly Puzrin et Andrei Tuputcyn — MIT et Zlib
 - tslib 1.14.1 — (c) Microsoft Corporation — 0BSD
-- pdf.js 3.11.174 — (c) Mozilla et ses contributeur·ices — Apache 2.0 (affichage des pages seulement, depuis la v3.4)
+- pdf.js 3.11.174 — (c) Mozilla et ses contributeur·ices — Apache 2.0
+  (affichage des pages seulement)
 
 Développement : conception et direction Benoît Lorent ; code écrit avec
-l'assistance de Claude (Anthropic) ; relectures croisées avec ChatGPT et Codex (OpenAI).
-Outils de test seulement (pas dans le fichier livré) : Playwright (Apache-2.0),
-axe-core (MPL-2.0), acorn (MIT), PyMuPDF (AGPL-3.0), poppler-utils (GPL).
+l'assistance de Claude (Anthropic) ; relectures croisées avec ChatGPT et Codex
+(OpenAI). L'« Outil d'imposition simple » de Corinne Clarysse et Nicolas
+Belayew (Printlab de Saint-Luc) a inspiré la chasse feuille par feuille et
+l'exemple de 8 pages : les idées sont reprises, pas le code. Merci à Mathieu
+Lecouturier (https://lecouturier.be/) pour ses retours sur l'ergonomie et les objectifs du projet.
