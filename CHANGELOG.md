@@ -5,7 +5,7 @@ La version courante est toujours `Cahier75.html` à la racine ; les précédente
 
 ## [4.0] · 2026-12-16
 
-Refonte de l'interface. Le moteur d'imposition est repris de la v3.9 ; ses sorties sont vérifiées sur le même banc.
+Refonte de l'interface. Le moteur d'imposition est repris de la v3.9.1 ; ses sorties sont vérifiées sur le même banc.
 
 ### Ajouté
 - Parcours unique en 7 étapes, en fanzine comme en édition : Ton PDF, Ton livre (ou Ta forme), Ton papier, Vérifie, Télécharge, Essai, Imprime. Une étape ouverte à la fois ; les étapes faites restent cliquables dans le bandeau.
@@ -56,6 +56,64 @@ Refonte de l'interface. Le moteur d'imposition est repris de la v3.9 ; ses sorti
 - Relecture indépendante (Codex, OpenAI) de la version de 7 h 45.
 - Non vérifié : Safari ; tirage papier du leporello et du méandre.
 
+## [3.9.1] · 2026-12-14
+
+Version de secours du workshop ; base de la refonte v4.0.
+
+### Modifié
+- Fanzine : l'essai se valide par la question « Ton essai est bon ? ». La série passe à l'étape suivante.
+- Un réglage bloquant remet l'essai à zéro.
+- Ordre des étapes et textes d'état revus.
+
+## [3.9] · 2026-12-14
+
+### Modifié
+- Textes réécrits en trois lots, relus par Codex ligne par ligne. Le vocabulaire est fixé : page, page du PDF à imprimer, feuille.
+- Les réglages de l'essai n'apparaissent qu'après le téléchargement. L'essai se replie une fois validé.
+- « Pli, coupe, décalage vers le pli » rangé dans un tiroir sous le tapis. En-tête sur une ligne après le dépôt.
+- Fabrication des fanzines à cases placée après le téléchargement.
+
+## [3.8.1] · 2026-12-14
+
+### Corrigé
+- Corrections de la v3.8 relevées à la relecture. Base de l'inventaire des textes de la v3.9.
+
+## [3.8] · 2026-12-14
+
+### Ajouté
+- Modèle unique des constats : identifiant, nom, gravité, pages et action. La carte, le groupe couleur et le rapport `.txt` en sont tirés.
+- Fenêtre Imprimer d'Acrobat dessinée, visible avec le texte et agrandissable. Un geste par ligne.
+- Contrôle couleur dès le dépôt, sans case à cocher.
+
+### Modifié
+- Un livre complet est vérifié avant la série. Avec une couverture à part, l'essai intérieur compte dans le premier livre.
+- Le nom du fichier change avec l'imposition.
+- Textes réduits d'environ 20 %.
+
+## [3.7] · 2026-12-13
+
+Le fichier archivé affiche encore « v3.6 » dans son pied de page.
+
+### Modifié
+- Plus de « prêt » au dépôt : le titre devient « Vérifie ton livre ». « Ton essai est bon » arrive après les trois réponses « oui ».
+- Polices standard sans largeurs : le bord est jugé sur le premier signe de la ligne, et l'essai demande de vérifier les fins de ligne.
+- Papier long (plus de 483,5 mm) : une face à la fois, couverture comprise.
+- Mini-zine avec affiche au dos : l'essai porte sur les pages 1 et 2.
+
+## [3.6] · 2026-12-13
+
+### Ajouté
+- Couleurs : profils lus dans le PDF, niveaux avec un mot et un fond, lecture facultative du dossier Links.
+- Détection d'une image RVB qui paraît grise.
+- Reconnaissance d'un PDF/X (intention GTS_PDFX et numéro de version).
+
+### Modifié
+- Agrafes : un seul type à l'école ; textes revus.
+- Reliure japonaise : sans pli, feuillets comptés, moitié vide traitée comme une chute, noms de fichiers GAUCHE et DROITE.
+
+### Corrigé
+- Des choix masqués restaient visibles (`display:contents` l'emportait sur `[hidden]`).
+
 ## [3.5.2] · 2026-12-12
 
 ### Ajouté
@@ -96,5 +154,11 @@ Une note `CHANGEMENTS.md` accompagne chaque version archivée :
 [prototypes](archives/prototypes/CHANGEMENTS.md).
 
 [4.0]: https://github.com/OSTCollective/cahier75/releases/tag/v4.0
+[3.9.1]: archives/v3.9.1/
+[3.9]: archives/v3.9/
+[3.8.1]: archives/v3.8.1/
+[3.8]: archives/v3.8/
+[3.7]: archives/v3.7/
+[3.6]: archives/v3.6/
 [3.5.2]: archives/v3.5.2/
 [3.5.1]: archives/v3.5.1/

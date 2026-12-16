@@ -45,7 +45,7 @@ VERSION.txt        numéro lu par l'outil
 CHANGELOG.md       notes de version
 SHA256SUMS.txt     empreintes de tous les fichiers HTML
 LICENCE.txt        PolyForm Noncommercial 1.0.0 (archives : MIT)
-archives/          versions précédentes, des prototypes à la v3.5.2
+archives/          versions précédentes, des prototypes à la v3.9.1
 telechargements/   lot des versions jusqu'à la v3.5
 ```
 

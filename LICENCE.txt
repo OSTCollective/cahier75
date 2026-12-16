@@ -22,7 +22,7 @@ https://polyformproject.org/licenses/noncommercial/1.0.0
 Texte complet : https://polyformproject.org/licenses/noncommercial/1.0.0.txt
 
 ----------------------------------------------------------------------------
-Versions publiées avant la v4.0 (dossier archives/, des prototypes à la v3.5.2)
+Versions publiées avant la v4.0 (dossier archives/, des prototypes à la v3.9.1)
 
 Elles ont été publiées sous licence MIT et le restent. Texte de cette licence :
 
